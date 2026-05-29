@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Amoire | Contact</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #050505;
+        color: white;
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(185, 28, 28, 0.18),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(127, 29, 29, 0.12),
+            transparent 35%
+          );
+        z-index: -1;
+      }
+
+      /* =========================
+         NAVBAR
+      ========================= */
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        padding: 26px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(18px);
+        background: rgba(0, 0, 0, 0.32);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.65);
+        transition: 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: white;
+      }
+
+      .nav-btn {
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: #b91c1c;
+        color: white !important;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.3s ease;
+      }
+
+      .nav-btn:hover {
+        background: #991b1b;
+        transform: translateY(-2px);
+      }
+
+      /* =========================
+         HERO
+      ========================= */
+
+      .contact-hero {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 180px 24px 120px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contact-hero::before {
+        content: "";
+        position: absolute;
+        width: 900px;
+        height: 900px;
+        background: #b91c1c;
+        border-radius: 50%;
+        filter: blur(220px);
+        opacity: 0.12;
+        top: -350px;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1000px;
+      }
+
+      .hero-tag {
+        color: #b91c1c;
+        font-size: 14px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        margin-bottom: 26px;
+      }
+
+      /* HERO TYPEWRITER */
+
+      .hero-title {
+        font-family: "Anton", sans-serif;
+        font-size: clamp(58px, 10vw, 150px);
+        line-height: 0.92;
+        text-transform: uppercase;
+        letter-spacing: -0.035em;
+        margin-bottom: 30px;
+        font-weight: 400;
+      }
+
+      .hero-typewriter {
+        min-height: 220px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        text-align: center;
+      }
+
+      .hero-cursor {
+        color: #b91c1c;
+        animation: blink 0.8s infinite;
+        margin-left: 8px;
+      }
+
+      .hero-desc {
+        max-width: 760px;
+        margin: auto;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 20px;
+        line-height: 1.8;
+      }
+
+      /* =========================
+         CONTACT SECTION
+      ========================= */
+
+      .contact-section {
+        padding: 120px 24px;
+      }
+
+      .contact-wrapper {
+        max-width: 1250px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .contact-label {
+        color: #b91c1c;
+        font-size: 14px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+      }
+
+      .contact-heading {
+        font-family: "Anton", sans-serif;
+        font-size: clamp(48px, 6vw, 92px);
+        line-height: 0.95;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        font-weight: 400;
+        letter-spacing: -0.03em;
+      }
+
+      .contact-text {
+        color: rgba(255, 255, 255, 0.62);
+        line-height: 1.9;
+        font-size: 17px;
+        max-width: 560px;
+      }
+
+      /* =========================
+         TYPEWRITER
+      ========================= */
+
+      .live-text-wrapper {
+        margin-top: 60px;
+      }
+
+      .live-label {
+        color: #b91c1c;
+        font-size: 13px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        margin-bottom: 26px;
+      }
+
+      .typewriter-text {
+        font-family: "Anton", sans-serif;
+        font-size: clamp(42px, 5vw, 82px);
+        line-height: 0.95;
+        text-transform: uppercase;
+        letter-spacing: -0.04em;
+        min-height: 180px;
+        display: flex;
+        align-items: flex-start;
+        max-width: 700px;
+        font-weight: 400;
+      }
+
+      .cursor {
+        color: #b91c1c;
+        animation: blink 0.8s infinite;
+        margin-left: 5px;
+      }
+
+      .live-desc {
+        margin-top: 28px;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 520px;
+        animation: floatText 5s ease-in-out infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes floatText {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      /* =========================
+         FORM
+      ========================= */
+
+      .contact-form {
+        background: rgba(15, 15, 15, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 34px;
+        padding: 52px;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(18px);
+      }
+
+      .contact-form::before {
+        content: "";
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        background: #b91c1c;
+        border-radius: 50%;
+        filter: blur(180px);
+        top: -260px;
+        right: -180px;
+        opacity: 0.12;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 12px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        background: #171717;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 18px;
+        color: white;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s ease;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: #b91c1c;
+        box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.1);
+      }
+
+      .form-group textarea {
+        height: 170px;
+        resize: none;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-radius: 18px;
+        background: #b91c1c;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+        position: relative;
+        z-index: 2;
+      }
+
+      .submit-btn:hover {
+        background: #991b1b;
+        transform: translateY(-3px);
+      }
+
+      /* =========================
+         FOOTER
+      ========================= */
+
+      .footer {
+        padding: 90px 24px 40px;
+      }
+
+      .footer-line {
+        max-width: 1250px;
+        margin: auto;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        margin-bottom: 34px;
+      }
+
+      .footer-content {
+        max-width: 1250px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        color: rgba(255, 255, 255, 0.42);
+        font-size: 15px;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.42);
+        font-size: 15px;
+        transition: 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      /* =========================
+         RESPONSIVE
+      ========================= */
+
+      @media (max-width: 980px) {
+        .contact-wrapper {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-form {
+          padding: 34px;
+        }
+
+        .navbar {
+          padding: 22px 24px;
+        }
+
+        .nav-links {
+          gap: 18px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .navbar {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .hero-title {
+          font-size: 72px;
+        }
+
+        .hero-desc {
+          font-size: 17px;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .footer-links {
+          gap: 18px;
+        }
+
+        .typewriter-text {
+          min-height: 120px;
+        }
+      }
+
+      .logo img {
+        width: 120px;
+        height: auto;
+        display: block;
+        object-fit: contain;
+      }
+
+      @media (max-width: 700px) {
+        .logo img {
+          width: 140px;
+        }
+      }
+
+      /* TOAST */
+
+      .toast {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        background: rgba(15, 15, 15, 0.95);
+        color: white;
+        padding: 18px 28px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+        font-size: 15px;
+        z-index: 99999;
+
+        transform: translateY(-120px);
+        opacity: 0;
+
+        transition: all 0.45s ease;
+
+        box-shadow:
+          0 10px 40px rgba(0, 0, 0, 0.45),
+          0 0 30px rgba(185, 28, 28, 0.18);
+      }
+
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+      <div class="logo">
+        <img src="logo.png" alt="Amoire Logo" />
+      </div>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="#" class="nav-btn">Let's Talk</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="contact-hero">
+      <div class="hero-content">
+        <div class="hero-tag">Contact Amoire</div>
+
+        <h1 class="hero-title hero-typewriter">
+          <span id="hero-changing-text"></span>
+          <span class="hero-cursor">|</span>
+        </h1>
+
+        <p class="hero-desc">
+          We create cinematic brands, emotional storytelling, motion
+          experiences, and AI-powered creative systems designed to move people —
+          not just metrics.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-section">
+      <div class="contact-wrapper">
+        <div class="contact-left">
+          <div class="contact-label">Get In Touch</div>
+
+          <h2 class="contact-heading">
+            CREATE<br />
+            SOMETHING<br />
+            ICONIC
+          </h2>
+
+          <p class="contact-text">
+            Whether you're launching a new brand, building a cinematic campaign,
+            or creating the next cultural movement — Amoire is built to help
+            brands become unforgettable.
+          </p>
+
+          <!-- TYPEWRITER -->
+
+          <div class="live-text-wrapper">
+            <div class="live-label">LIVE CREATIVE SYSTEM</div>
+
+            <h2 class="typewriter-text">
+              <span id="changing-text"></span>
+              <span class="cursor">|</span>
+            </h2>
+
+            <p class="live-desc">
+              cinematic campaigns | ai storytelling | luxury branding | motion
+              systems | culture-first visuals | viral creative direction
+            </p>
+          </div>
+        </div>
+
+        <!-- FORM -->
+
+        <form
+          class="contact-form"
+          id="contact-form"
+          action="https://formsubmit.co/vardhan99590@gmail.com"
+          method="POST"
+        >
+          <div class="form-group">
+            <label>Full Name</label>
+
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Project Type</label>
+
+            <input
+              type="text"
+              name="project"
+              placeholder="Branding, Film, Marketing..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Ph-no & Message</label>
+
+            <textarea
+              name="message"
+              placeholder="Tell us about your vision..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- SETTINGS -->
+
+          <input
+            type="hidden"
+            name="_subject"
+            value="New Contact Form Submission"
+          />
+
+          <input type="hidden" name="_captcha" value="false" />
+
+          <input type="hidden" name="_template" value="table" />
+
+          <input type="hidden" name="_cc" value="hrd@capabiliq.com" />
+
+          <button class="submit-btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+
+      <div class="footer-content">
+        <div class="footer-left">
+          <span>© 2026 AMOIRE</span>
+          <span>•</span>
+          <span>Built for culture.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+      /* HERO TYPEWRITER */
+
+      const heroWords = [
+        "LET’S BUILD CULTURE.",
+        "CREATE VISUAL EMOTION.",
+        "DESIGN CINEMATIC STORIES.",
+        "MAKE BRANDS FEEL HUMAN.",
+        "TURN IDEAS INTO MOVEMENT.",
+        "BUILD THE FUTURE OF CREATIVE.",
+      ];
+
+      let heroWordIndex = 0;
+      let heroCharIndex = 0;
+      let heroDeleting = false;
+
+      const heroText = document.getElementById("hero-changing-text");
+
+      function heroTypeEffect() {
+        const current = heroWords[heroWordIndex];
+
+        if (heroDeleting) {
+          heroText.textContent = current.substring(0, heroCharIndex--);
+        } else {
+          heroText.textContent = current.substring(0, heroCharIndex++);
+        }
+
+        let speed = heroDeleting ? 35 : 70;
+
+        if (!heroDeleting && heroCharIndex === current.length) {
+          speed = 1700;
+          heroDeleting = true;
+        }
+
+        if (heroDeleting && heroCharIndex === 0) {
+          heroDeleting = false;
+
+          heroWordIndex = (heroWordIndex + 1) % heroWords.length;
+
+          speed = 400;
+        }
+
+        setTimeout(heroTypeEffect, speed);
+      }
+
+      heroTypeEffect();
+
+      /* SECOND TYPEWRITER */
+
+      const words = [
+        "Building Cinematic Brands.",
+        "Designing Cultural Experiences.",
+        "Creating Viral Motion Stories.",
+        "Crafting AI-Powered Campaigns.",
+        "Turning Emotion Into Identity.",
+        "Making Brands Feel Alive.",
+        "Creating Luxury Digital Worlds.",
+        "Engineering Visual Culture.",
+      ];
+
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      const textElement = document.getElementById("changing-text");
+
+      function typeEffect() {
+        const currentWord = words[wordIndex];
+
+        if (isDeleting) {
+          textElement.textContent = currentWord.substring(0, charIndex--);
+        } else {
+          textElement.textContent = currentWord.substring(0, charIndex++);
+        }
+
+        let speed = isDeleting ? 40 : 75;
+
+        if (!isDeleting && charIndex === currentWord.length) {
+          speed = 1800;
+          isDeleting = true;
+        }
+
+        if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+
+          wordIndex = (wordIndex + 1) % words.length;
+
+          speed = 500;
+        }
+
+        setTimeout(typeEffect, speed);
+      }
+
+      typeEffect();
+
+      /* CONTACT FORM */
+      /* CONTACT FORM */
+
+      /* CONTACT FORM */
+
+      const form = document.getElementById("contact-form");
+      const toast = document.getElementById("toast");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const submitBtn = document.querySelector(".submit-btn");
+
+        submitBtn.innerHTML = "Message Sent 🚀";
+
+        toast.innerHTML = "Message sent successfully 🚀";
+        toast.classList.add("show");
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors",
+        });
+
+        form.reset();
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+
+          submitBtn.innerHTML = "Send Message";
+
+          submitBtn.disabled = false;
+        }, 3000);
+      });
+    </script>
+    <!-- SUCCESS TOAST -->
+
+    <div id="toast" class="toast">Message sent successfully 🚀</div>
+    
+  </body>
+</html>

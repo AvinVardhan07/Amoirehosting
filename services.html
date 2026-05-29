@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amoire Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .font-Anton {
+        font-family: "Anton", sans-serif;
+      }
+      .font-Inter {
+        font-family: "Inter", sans-serif;
+      }
+
+      .service-item {
+        position: absolute;
+        aspect-ratio: 0.6 / 1;
+        transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform, filter, opacity, left;
+      }
+
+      /* Animation class for scroll reveal */
+      .reveal-me {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-me.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .footer {
+        padding: 90px 24px 40px;
+      }
+
+      .footer-line {
+        max-width: 1250px;
+        margin: auto;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        margin-bottom: 34px;
+      }
+
+      .footer-content {
+        max-width: 1250px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        color: rgba(255, 255, 255, 0.42);
+        font-size: 15px;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.42);
+        font-size: 15px;
+        transition: 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #b91c1c;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff0000;
+      }
+    </style>
+  </head>
+  <body class="bg-black font-Inter text-white overflow-x-hidden">
+    <div
+      id="main-container"
+      class="relative w-full h-screen overflow-hidden transition-colors duration-500 ease-out"
+      style="background-color: #b91c1c"
+    >
+      <div
+        class="absolute top-6 left-4 sm:left-8 z-[60] text-xs font-semibold uppercase tracking-[0.18em] text-white"
+      >
+        AMOIRE
+      </div>
+
+      <div
+        class="absolute top-20 sm:top-24 left-4 sm:left-24 z-[60] max-w-[600px] pointer-events-none"
+      >
+        <h1
+          id="service-title"
+          class="mb-4 text-[clamp(40px,8vw,90px)] leading-[0.85] font-Anton uppercase tracking-tight text-white transition-opacity duration-300"
+        >
+          Cinematic Ad Films
+        </h1>
+        <p
+          id="service-desc"
+          class="hidden sm:block text-base sm:text-lg text-white/90 leading-relaxed mb-8 max-w-[400px] transition-opacity duration-300"
+        >
+          Emotion-driven visual campaigns crafted like cinema.
+        </p>
+      </div>
+
+      <div id="carousel-items"></div>
+
+      <div
+        class="absolute bottom-6 left-4 sm:bottom-20 sm:left-24 z-[60] flex gap-4"
+      >
+        <button
+          id="prev-btn"
+          class="w-12 h-12 flex items-center justify-center border-2 border-white rounded-full hover:scale-105 hover:bg-white/20 transition-all active:scale-95"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          id="next-btn"
+          class="w-12 h-12 flex items-center justify-center border-2 border-white rounded-full hover:scale-105 hover:bg-white/20 transition-all active:scale-95"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <section class="bg-black py-24 px-6 md:px-24">
+      <div class="max-w-6xl mx-auto">
+        <h2
+          class="font-Anton text-5xl md:text-8xl text-white uppercase mb-16 tracking-tighter border-b border-red-700 pb-8"
+        >
+          All Services
+        </h2>
+        <div id="full-services-list" class="flex flex-col gap-6">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const SERVICES = [
+        {
+          title: "Cinematic Ad Films",
+          desc: "Emotion-driven visual campaigns crafted like cinema.",
+          bg: "#b91c1c",
+        },
+        {
+          title: "Brand Identity Systems",
+          desc: "Luxury branding and visual positioning for modern brands.",
+          bg: "#000000",
+        },
+        {
+          title: "AI-Powered Creative",
+          desc: "Human-centered campaigns enhanced through AI creativity.",
+          bg: "#b91c1c",
+        },
+        {
+          title: "Motion & Storytelling",
+          desc: "Narratives designed through motion, pacing, and emotion.",
+          bg: "#000000",
+        },
+        {
+          title: "Digital Experiences",
+          desc: "Cinematic websites and interactive visual platforms.",
+          bg: "#b91c1c",
+        },
+        {
+          title: "Social Culture Marketing",
+          desc: "Content designed to live naturally within modern culture.",
+          bg: "#000000",
+        },
+        {
+          title: "Creative Direction",
+          desc: "End-to-end artistic and strategic visual leadership.",
+          bg: "#b91c1c",
+        },
+        {
+          title: "Visual Storytelling",
+          desc: "Emotion-first storytelling through visuals, sound, and motion.",
+          bg: "#000000",
+        },
+      ];
+
+      const IMAGES = [
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/1.02464a56.png",
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/2.b977faab.png",
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/3.4df853b4.png",
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/4.4457fbce.png",
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/1.02464a56.png",
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/2.b977faab.png",
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/3.4df853b4.png",
+        "https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/4.4457fbce.png",
+      ];
+
+      let activeIndex = 0;
+      let isAnimating = false;
+
+      const container = document.getElementById("carousel-items");
+      const mainContainer = document.getElementById("main-container");
+      const titleEl = document.getElementById("service-title");
+      const descEl = document.getElementById("service-desc");
+      const listEl = document.getElementById("full-services-list");
+
+      function init() {
+        // Setup Carousel
+        SERVICES.forEach((_, i) => {
+          const div = document.createElement("div");
+          div.className = "service-item";
+          div.innerHTML = `<img src="${IMAGES[i]}" class="w-full h-full object-contain object-bottom" draggable="false">`;
+          container.appendChild(div);
+        });
+
+        // Setup Services List with Reveal Animation Classes
+        SERVICES.forEach((service, i) => {
+          const row = document.createElement("div");
+          row.className =
+            "reveal-me group flex flex-col md:flex-row gap-6 p-8 border border-white/10 hover:border-red-600 transition-all duration-300 hover:bg-white/5";
+          row.innerHTML = `
+                    <div class="md:w-1/3">
+                        <span class="text-red-600 font-Anton text-sm tracking-widest">0${i + 1}</span>
+                        <h3 class="font-Anton text-3xl uppercase text-white">${service.title}</h3>
+                    </div>
+                    <div class="md:w-2/3 flex items-center">
+                        <p class="text-white/70 text-lg">${service.desc}</p>
+                    </div>
+                `;
+          listEl.appendChild(row);
+        });
+
+        // Setup Intersection Observer for Scroll Animations
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+
+        document
+          .querySelectorAll(".reveal-me")
+          .forEach((el) => observer.observe(el));
+
+        updateView();
+        setInterval(() => navigate("next"), 2500); // Faster cycle
+      }
+
+      function updateView() {
+        const isMobile = window.innerWidth < 640;
+        const items = document.querySelectorAll(".service-item");
+
+        mainContainer.style.backgroundColor = SERVICES[activeIndex].bg;
+
+        titleEl.style.opacity = "0";
+        descEl.style.opacity = "0";
+        setTimeout(() => {
+          titleEl.textContent = SERVICES[activeIndex].title;
+          descEl.textContent = SERVICES[activeIndex].desc;
+          titleEl.style.opacity = "1";
+          descEl.style.opacity = "1";
+        }, 200);
+
+        items.forEach((item, i) => {
+          const diff = (i - activeIndex + SERVICES.length) % SERVICES.length;
+          if (diff === 0) {
+            item.style.transform = `translateX(-50%) scale(${isMobile ? 1.25 : 1.68})`;
+            item.style.opacity = "1";
+            item.style.zIndex = "20";
+            item.style.left = "50%";
+            item.style.height = isMobile ? "60%" : "82%";
+            item.style.bottom = isMobile ? "22%" : "4%";
+          } else if (diff === SERVICES.length - 1 || diff === 1) {
+            item.style.transform = "translateX(-50%) scale(1)";
+            item.style.opacity = "0.7";
+            item.style.zIndex = "10";
+            item.style.left = isMobile
+              ? diff === 1
+                ? "80%"
+                : "20%"
+              : diff === 1
+                ? "70%"
+                : "30%";
+            item.style.height = isMobile ? "16%" : "25%";
+            item.style.bottom = isMobile ? "32%" : "14%";
+          } else {
+            item.style.transform = "translateX(-50%) scale(0.8)";
+            item.style.opacity = "0.3";
+            item.style.zIndex = "5";
+            item.style.left = "50%";
+          }
+        });
+      }
+
+      function navigate(dir) {
+        if (isAnimating) return;
+        isAnimating = true;
+        activeIndex =
+          dir === "next"
+            ? (activeIndex + 1) % SERVICES.length
+            : (activeIndex + SERVICES.length - 1) % SERVICES.length;
+        updateView();
+        setTimeout(() => (isAnimating = false), 400); // Faster animation duration
+      }
+
+      document
+        .getElementById("next-btn")
+        .addEventListener("click", () => navigate("next"));
+      document
+        .getElementById("prev-btn")
+        .addEventListener("click", () => navigate("prev"));
+      window.addEventListener("resize", updateView);
+
+      init();
+    </script>
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+
+      <div class="footer-content">
+        <div class="footer-left">
+          <span>© 2026 AMOIRE</span>
+          <span>•</span>
+          <span>Built for culture.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

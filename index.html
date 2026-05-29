@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amoire | Cinematic Creative Studio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.460.0/lucide.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+      :root {
+        --bg: #000000;
+        --red: #ff1a1a;
+        --white: #ffffff;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--white);
+        font-family: "Archivo", sans-serif; /* Global font */
+        overflow-x: hidden;
+      }
+
+      /* Specific heading override for extra bold weight */
+      .heading-font {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+      }
+      .nav-glass {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Cursor */
+
+      /* Box Styling */
+      .box {
+        border: 1px solid #18181b;
+        padding: 2rem;
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        background: #000;
+      }
+
+      .box:hover {
+        border-color: #ff0000;
+        background: #0a0a0a;
+        transform: scale(1.03);
+        z-index: 20;
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.5),
+          0 10px 10px -5px rgba(255, 0, 0, 0.1);
+      }
+
+      .section-trigger {
+        opacity: 0;
+      }
+
+      .grid-custom {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 1rem;
+      }
+
+      @media (min-width: 768px) {
+        .grid-custom {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      /* Typewriter */
+      #typewriter-text::after,
+      #typewriter::after,
+      #human-typewriter::after {
+        content: "|";
+        animation: blink 1s infinite;
+        margin-left: 2px;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .cursor-blink {
+        animation: blink 1s step-end infinite;
+      }
+
+      /* Marquee */
+      .marquee-wrapper {
+        width: 100%;
+        position: relative;
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          #000 10%,
+          #000 90%,
+          transparent
+        );
+        padding: 40px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        transform: skewY(-2deg);
+      }
+
+      .marquee-track {
+        display: flex;
+        gap: 60px;
+        width: max-content;
+      }
+
+      .marquee-track-left {
+        animation: scrollLeft 70s linear infinite;
+      }
+
+      .marquee-track-right {
+        animation: scrollRight 90s linear infinite;
+      }
+
+      @keyframes scrollLeft {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @keyframes scrollRight {
+        from {
+          transform: translateX(-50%);
+        }
+
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .brand-card {
+        position: relative;
+        height: 90px;
+        width: 180px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+      }
+
+      .brand-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--red);
+        background: rgba(255, 26, 26, 0.05);
+      }
+
+      .brand-card img {
+        width: 110px;
+        height: 60px;
+        object-fit: contain;
+        transition: all 0.4s ease;
+        opacity: 1;
+      }
+
+      /* Feature Cards */
+      .card-border {
+        border: 8px solid transparent;
+        background-clip: padding-box, border-box;
+        background-origin: border-box;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+          transform: translateY(-20px) rotate(1deg);
+        }
+      }
+
+      .animate-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: slideUp 0.8s ease-out forwards;
+      }
+
+      @keyframes slideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .group:hover .card-border {
+        transform: scale(1.05) rotate(2deg);
+        border-width: 4px;
+      }
+
+      .group:hover .glow-effect {
+        opacity: 1;
+        transform: scale(1.1);
+        filter: blur(60px);
+      }
+
+      .glow-effect {
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        animation: pulse-glow 3s infinite ease-in-out;
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          opacity: 0.6;
+        }
+
+        50% {
+          opacity: 0.9;
+        }
+      }
+
+      /* Video */
+      .video-wrapper {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        border-radius: 20px;
+      }
+
+      .video-wrapper video {
+        transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .video-wrapper:hover video {
+        transform: scale(1.08);
+      }
+
+      .video-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+
+      .video-wrapper:hover .video-overlay {
+        opacity: 1;
+      }
+
+      /* Footer Type Section */
+      .footer-subtext {
+        max-width: 700px;
+        margin-top: 28px;
+      }
+
+      .footer-subtext p {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 15px;
+        line-height: 1.8;
+        letter-spacing: 0.02em;
+      }
+
+      .footer-subtext strong {
+        color: white;
+        font-weight: 600;
+      }
+
+      .logo-clean {
+        mix-blend-mode: screen;
+        filter: contrast(1.15) brightness(1.08);
+      }
+
+      /* FONTS */
+
+      /* FONTS */
+
+      .heading-font {
+        font-family: "Archivo", sans-serif;
+        font-weight: 900;
+      }
+
+      .content-font {
+        font-family: "Playfair Display", serif;
+      }
+
+      /* Ensure the nav doesn't cut off the dropdown */
+      .nav-glass {
+        overflow: visible;
+      }
+
+      /* Subtle border animation for links */
+      .group-hover\:visible {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .dropdown-wrapper {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        padding-top: 20px;
+        /* Clip-path creates a "wipe" effect from the center of the trigger */
+        clip-path: circle(0% at 100% 0%);
+        transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        pointer-events: none;
+      }
+
+      #solutions-parent:hover .dropdown-wrapper {
+        clip-path: circle(150% at 100% 0%);
+        pointer-events: all;
+      }
+
+      .dropdown-content {
+        background: #000;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 24px;
+        border-radius: 24px;
+        width: 220px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .menu-item {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: #666;
+        transition: all 0.4s ease;
+        padding-left: 0;
+      }
+
+      .menu-item:hover {
+        color: var(--red);
+        padding-left: 10px; /* Magnetic nudge effect */
+        transform: translateX(5px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav
+      class="nav-glass fixed w-full py-6 px-10 flex justify-between items-center z-50"
+    >
+      <div class="flex items-center">
+        <img
+          src="./logo.png"
+          alt="Amoire Logo"
+          class="h-14 md:h-18 w-auto object-contain logo-clean"
+        />
+      </div>
+
+      <div
+        class="flex gap-10 uppercase text-[10px] tracking-[0.2em] items-center"
+      >
+        <a href="#work" class="hover:text-[var(--red)] transition">Home</a>
+        <a href="services.html" class="hover:text-[var(--red)] transition"
+          >Services</a
+        >
+
+        <!-- Solutions Dropdown -->
+        <!-- Solutions Dropdown -->
+        <div class="relative group cursor-pointer" id="solutions-parent">
+          <button
+            class="flex items-center gap-1 hover:text-[var(--red)] transition uppercase"
+          >
+            Solutions
+            <i
+              data-lucide="chevron-down"
+              class="w-3 h-3 group-hover:rotate-180 transition-transform duration-500"
+            ></i>
+          </button>
+
+          <!-- Unique Masked Dropdown -->
+          <div class="dropdown-wrapper">
+            <div class="dropdown-content">
+              <a href="#" class="menu-item">AI Strategy</a>
+              <a href="#" class="menu-item">Brand Film</a>
+              <a href="#" class="menu-item">Digital Motion</a>
+              <a href="#" class="menu-item">Full Stack Creative</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="./about.html" class="hover:text-[var(--red)] transition"
+          >About</a
+        >
+        <a href="contact.html" class="hover:text-[var(--red)] transition"
+          >Contact</a
+        >
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section
+      class="relative h-screen w-full overflow-hidden flex flex-col justify-center px-10 md:px-20"
+    >
+      <video
+        autoplay
+        loop
+        muted
+        playsinline
+        class="absolute inset-0 w-full h-full object-cover z-0"
+      >
+        <source
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_030111_a9e15665-d379-4a7f-8116-695bbe452ad1.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      <div class="absolute inset-0 bg-black/60 z-0"></div>
+
+      <div class="relative z-10">
+        <h1 class="heading-font text-6xl md:text-9xl leading-none mb-8">
+          WE BUILD <br />
+          BRANDS THAT <br />
+          <span id="typewriter-text" class="text-[var(--red)]"></span>
+        </h1>
+
+        <p class="max-w-xl text-lg text-gray-400 italic">
+          Amoire blends storytelling, motion, and AI-powered creativity into
+          marketing experiences.
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section
+      id="features"
+      class="py-24 bg-[#0A0A0B] flex flex-col items-center px-6"
+    >
+      <h2
+        class="text-4xl md:text-5xl font-bold mb-16 uppercase tracking-tighter"
+      >
+        Our Core Focus
+      </h2>
+
+      <div
+        id="feature-grid"
+        class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-3 lg:gap-3 w-full max-w-[936px]"
+      ></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="py-10 bg-black border-y border-white/5 overflow-hidden">
+      <div class="marquee-wrapper">
+        <div class="marquee-track marquee-track-left" id="marquee-left"></div>
+        <div class="marquee-track marquee-track-right" id="marquee-right"></div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="py-20 px-10 md:px-20 bg-[#0a0a0a]">
+      <h2 class="text-5xl font-bold mb-16 uppercase tracking-tighter">
+        Insights
+      </h2>
+
+      <div id="featured-post-container" class="mb-10"></div>
+
+      <div
+        id="blog-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[25px]"
+      ></div>
+    </section>
+
+    <!-- WHY -->
+    <main class="p-4 md:p-8 space-y-4">
+      <section class="section-trigger grid-custom">
+        <div class="box col-span-1 md:col-span-4 border-zinc-800">
+          <p class="text-red-600 text-[10px] uppercase tracking-widest mb-2">
+            Why Amoire
+          </p>
+
+          <h2
+            class="text-3xl md:text-5xl font-bold uppercase tracking-tighter max-w-3xl"
+          >
+            Built for brands that want more than attention.
+          </h2>
+
+          <p class="text-zinc-500 mt-4 text-sm">
+            We work at the intersection of:
+          </p>
+        </div>
+
+        <div class="box"><p>Storytelling</p></div>
+        <div class="box"><p>Visual Culture</p></div>
+        <div class="box"><p>Emotion</p></div>
+        <div class="box"><p>Motion Design</p></div>
+        <div class="box"><p>AI Workflows</p></div>
+        <div class="box"><p>Branding</p></div>
+        <div class="box"><p>Cinematic Production</p></div>
+
+        <div
+          class="box bg-zinc-900 border-zinc-800 items-center justify-center"
+        >
+          <p class="text-[10px] uppercase text-zinc-400 text-center italic">
+            To help brands feel iconic before they become iconic.
+          </p>
+        </div>
+      </section>
+
+      <!-- HUMAN -->
+      <section
+        id="human-reveal"
+        class="py-32 px-10 bg-red-600 flex justify-center items-center"
+      >
+        <h2
+          id="human-typewriter"
+          class="text-5xl md:text-8xl font-black uppercase tracking-tighter text-black text-center h-40 md:h-32"
+        ></h2>
+      </section>
+
+      <!-- CAPABILITIES -->
+      <section class="section-trigger grid-custom">
+        <div class="box col-span-1 md:col-span-4 border-zinc-800">
+          <h2 class="heading-font text-xl uppercase tracking-tighter">
+            Core Capabilities
+          </h2>
+        </div>
+
+        <div class="box">
+          <span class="text-zinc-600 text-xs">01</span>
+          <p class="mt-4">Storytelling</p>
+        </div>
+
+        <div class="box">
+          <span class="text-zinc-600 text-xs">02</span>
+          <p class="mt-4">Visual Culture</p>
+        </div>
+
+        <div class="box">
+          <span class="text-zinc-600 text-xs">03</span>
+          <p class="mt-4">Emotion</p>
+        </div>
+
+        <div class="box">
+          <span class="text-zinc-600 text-xs">04</span>
+          <p class="mt-4">Motion Design</p>
+        </div>
+
+        <div class="box">
+          <span class="text-zinc-600 text-xs">05</span>
+          <p class="mt-4">AI Workflows</p>
+        </div>
+
+        <div class="box">
+          <span class="text-zinc-600 text-xs">06</span>
+          <p class="mt-4">Branding</p>
+        </div>
+
+        <div class="box">
+          <span class="text-zinc-600 text-xs">07</span>
+          <p class="mt-4">Production</p>
+        </div>
+
+        <div class="box bg-red-600 border-red-600 items-center justify-center">
+          <p class="text-black font-bold">Iconic.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <!-- ULTRA CINEMATIC FOOTER -->
+    <footer
+      id="footer"
+      class="relative w-full bg-black text-white overflow-hidden border-t border-white/10"
+    >
+      <!-- BACKGROUND VIDEO -->
+      <video
+        class="absolute inset-0 w-full h-full object-cover opacity-20"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_063509_7d167302-4fd4-480b-8260-18ab572333d4.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+      ></video>
+
+      <!-- DARK OVERLAY -->
+      <div class="absolute inset-0 bg-black/85 backdrop-blur-[2px]"></div>
+
+      <!-- RED GLOW -->
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-red-600/20 blur-[140px] rounded-full"
+      ></div>
+
+      <div class="relative z-10 px-6 md:px-20 pt-28 pb-12">
+        <!-- TOP SECTION -->
+        <div class="flex flex-col gap-10 border-b border-white/10 pb-20">
+          <!-- LABEL -->
+          <div class="flex items-center">
+            <img
+              src="./logo.png"
+              alt="Amoire Logo"
+              class="h-14 md:h-18 w-auto object-contain logo-clean"
+            />
+          </div>
+
+          <!-- BIG TEXT -->
+          <div class="max-w-7xl">
+            <h2
+              class="text-[14vw] md:text-[8vw] leading-[0.85] font-bold uppercase tracking-[-0.06em] font-['Archivo']"
+            >
+              <span id="typewriter"></span>
+
+              <span
+                class="animate-pulse border-r-[8px] border-red-600 ml-2 cursor-blink"
+              ></span>
+            </h2>
+          </div>
+
+          <!-- SUBTEXT -->
+          <div class="grid md:grid-cols-2 gap-10 pt-6">
+            <div>
+              <p class="text-zinc-300 text-[18px] leading-[1.8] max-w-[700px]">
+                Amoire blends
+                <span class="text-white font-semibold"
+                  >cinematic storytelling</span
+                >, <span class="text-white font-semibold">visual culture</span>,
+                <span class="text-white font-semibold">motion design</span>, and
+                <span class="text-white font-semibold"
+                  >AI-powered creativity</span
+                >
+                into emotionally immersive brand experiences that move like
+                films and live like culture.
+              </p>
+            </div>
+
+            <div class="flex md:justify-end items-start">
+              <a
+                href="contact.html"
+                class="group relative overflow-hidden border border-white/10 hover:border-red-600 transition-all duration-500 px-8 py-5 uppercase tracking-[0.2em] text-[11px] flex items-center gap-4"
+              >
+                <span class="relative z-10">Start A Project</span>
+
+                <i
+                  data-lucide="arrow-up-right"
+                  class="w-4 h-4 relative z-10 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-500"
+                >
+                </i>
+
+                <div
+                  class="absolute inset-0 bg-red-600 translate-y-full group-hover:translate-y-0 transition-transform duration-500"
+                ></div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MIDDLE GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-16 py-20">
+          <!-- BRAND -->
+          <div class="space-y-6">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 bg-red-600 flex items-center justify-center rounded-sm"
+              >
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+
+              <div class="flex items-center">
+                <img
+                  src="./logo.png"
+                  alt="Amoire Logo"
+                  class="h-14 md:h-18 w-auto object-contain logo-clean"
+                />
+              </div>
+            </div>
+
+            <p class="text-zinc-500 text-sm leading-[1.9] max-w-[260px]">
+              We create premium visual experiences through branding, cinematic
+              production, digital storytelling, futuristic motion design, and
+              culture-focused creativity.
+            </p>
+          </div>
+
+          <!-- SERVICES -->
+          <div>
+            <h4 class="text-sm uppercase tracking-[0.25em] text-zinc-400 mb-8">
+              Services
+            </h4>
+
+            <div class="flex flex-col gap-4 text-[15px]">
+              <a href="#" class="hover:text-red-500 transition"
+                >Brand Identity</a
+              >
+              <a href="#" class="hover:text-red-500 transition"
+                >Creative Direction</a
+              >
+              <a href="#" class="hover:text-red-500 transition">Ad Films</a>
+              <a href="#" class="hover:text-red-500 transition"
+                >Motion Design</a
+              >
+              <a href="#" class="hover:text-red-500 transition"
+                >AI Creative Production</a
+              >
+            </div>
+          </div>
+
+          <!-- COMPANY -->
+          <div>
+            <h4 class="text-sm uppercase tracking-[0.25em] text-zinc-400 mb-8">
+              Company
+            </h4>
+
+            <div class="flex flex-col gap-4 text-[15px]">
+              <a href="#" class="hover:text-red-500 transition">About</a>
+              <a href="#" class="hover:text-red-500 transition">Projects</a>
+              <a href="#" class="hover:text-red-500 transition">Insights</a>
+              <a href="#" class="hover:text-red-500 transition">Careers</a>
+              <a href="#" class="hover:text-red-500 transition">Contact</a>
+            </div>
+          </div>
+
+          <!-- SOCIAL -->
+          <div>
+            <h4 class="text-sm uppercase tracking-[0.25em] text-zinc-400 mb-8">
+              Connect
+            </h4>
+
+            <div class="flex flex-col gap-4 text-[15px]">
+              <a href="#" class="hover:text-red-500 transition">Instagram</a>
+              <a href="#" class="hover:text-red-500 transition">Behance</a>
+              <a href="#" class="hover:text-red-500 transition">LinkedIn</a>
+              <a href="#" class="hover:text-red-500 transition">YouTube</a>
+              <a href="#" class="hover:text-red-500 transition">X / Twitter</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM -->
+        <!-- FOOTER BOTTOM -->
+        <div class="border-t border-white/10 pt-8 mt-6">
+          <div
+            class="flex flex-col md:flex-row items-center justify-between gap-6"
+          >
+            <!-- LEFT -->
+            <div
+              class="flex items-center gap-4 text-zinc-500 text-sm tracking-wide"
+            >
+              <div class="w-4 h-4 border border-white rounded-sm"></div>
+
+              <span>© 2026 AMOIRE</span>
+
+              <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
+
+              <span>Built for culture.</span>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="flex items-center gap-8 text-zinc-500 text-sm">
+              <a
+                href="#"
+                class="relative hover:text-white transition duration-300 after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-red-600 hover:after:w-full after:transition-all after:duration-300"
+              >
+                Privacy Policy
+              </a>
+
+              <a
+                href="#"
+                class="relative hover:text-white transition duration-300 after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-red-600 hover:after:w-full after:transition-all after:duration-300"
+              >
+                Terms
+              </a>
+
+              <a
+                href="#"
+                class="relative hover:text-white transition duration-300 after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[1px] after:bg-red-600 hover:after:w-full after:transition-all after:duration-300"
+              >
+                Cookies
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.utils.toArray(".section-trigger").forEach((section) => {
+        gsap.to(section, {
+          scrollTrigger: {
+            trigger: section,
+            start: "top 80%",
+          },
+          opacity: 1,
+          duration: 1,
+        });
+      });
+
+      // HUMAN TYPE
+      const hWriter = document.getElementById("human-typewriter");
+      const hText = "Marketing should feel human again.";
+
+      let hIdx = 0,
+        hDel = false;
+
+      function typeH() {
+        const currentText = hDel
+          ? hText.substring(0, hIdx--)
+          : hText.substring(0, hIdx++);
+
+        hWriter.textContent = currentText;
+
+        if (!hDel && hIdx > hText.length) {
+          hDel = true;
+          setTimeout(typeH, 2000);
+        } else if (hDel && hIdx < 0) {
+          hDel = false;
+          hIdx = 0;
+          setTimeout(typeH, 500);
+        } else {
+          setTimeout(typeH, hDel ? 40 : 100);
+        }
+      }
+
+      ScrollTrigger.create({
+        trigger: "#human-reveal",
+        start: "top 70%",
+        onEnter: typeH,
+      });
+
+      // CURSOR
+
+      // HERO TYPE
+      const el1 = document.getElementById("typewriter-text");
+
+      const ph1 = [
+        "MOVE LIKE CINEMA.",
+        "REDEFINE REALITY.",
+        "INSPIRE THE WORLD.",
+      ];
+
+      let p1 = 0,
+        c1 = 0,
+        del1 = false;
+
+      function type1() {
+        const cur = ph1[p1];
+
+        el1.textContent = del1
+          ? cur.substring(0, c1 - 1)
+          : cur.substring(0, c1 + 1);
+
+        c1 = del1 ? c1 - 1 : c1 + 1;
+
+        let spd = del1 ? 50 : 100;
+
+        if (!del1 && c1 === cur.length) {
+          spd = 2000;
+          del1 = true;
+        } else if (del1 && c1 === 0) {
+          del1 = false;
+          p1 = (p1 + 1) % ph1.length;
+        }
+
+        setTimeout(type1, spd);
+      }
+
+      document.addEventListener("DOMContentLoaded", type1);
+
+      // FOOTER TYPE
+      const ph2 = [
+        "feel the future",
+        "move culture",
+        "cinematic branding",
+        "human storytelling",
+      ];
+
+      const el2 = document.getElementById("typewriter");
+
+      let i2 = 0,
+        j2 = 0,
+        del2 = false;
+
+      function type2() {
+        const cur = ph2[i2 % ph2.length];
+
+        el2.innerText = del2 ? cur.substring(0, j2--) : cur.substring(0, j2++);
+
+        if (!del2 && j2 === cur.length) {
+          del2 = true;
+          setTimeout(type2, 1500);
+        } else if (del2 && j2 === 0) {
+          del2 = false;
+          i2++;
+          setTimeout(type2, 500);
+        } else {
+          setTimeout(type2, del2 ? 30 : Math.random() * 80 + 40);
+        }
+      }
+
+      type2();
+
+      // FEATURE CARDS
+      const cardsData = [
+        {
+          title: "Cinematic Storytelling",
+          desc: "We craft emotionally-driven brand narratives through cinematic visuals, immersive direction, and culture-focused storytelling that people genuinely remember.",
+          icon: "clapperboard",
+          gradient: "linear-gradient(137deg, #FF0000 0%, #FFFFFF 100%)",
+          delay: "0.1s",
+        },
+
+        {
+          title: "Brand Identity",
+          desc: "From luxury positioning to visual systems, we shape modern brand identities that feel premium, timeless, emotionally human, and culturally relevant.",
+          icon: "sparkles",
+          gradient: "linear-gradient(137deg, #FFFFFF 0%, #000000 100%)",
+          delay: "0.2s",
+        },
+
+        {
+          title: "AI Creative Motion",
+          desc: "We blend motion design, AI-powered creativity, and immersive digital experiences to create futuristic marketing that moves like cinema.",
+          icon: "zap",
+          gradient:
+            "linear-gradient(137deg, #000000 0%, #FF0000 50%, #FFFFFF 100%)",
+          delay: "0.3s",
+        },
+      ];
+
+      const grid = document.getElementById("feature-grid");
+
+      cardsData.forEach((data) => {
+        const w = document.createElement("div");
+
+        w.className =
+          "animate-in animate-float relative flex flex-col justify-start items-start w-full max-w-[300px] group mx-auto";
+
+        w.style.animationDelay = data.delay;
+
+        w.innerHTML = `
+                <div class="glow-effect absolute w-full h-[300px] opacity-60 rounded-[40px] pointer-events-none"
+                    style="background: ${data.gradient}; filter: blur(45px);"></div>
+
+                <div class="card-border self-stretch h-[300px] rounded-[40px] z-10 overflow-hidden bg-[#1A1A1C]"
+                    style="background-image: linear-gradient(#1A1A1C, #1A1A1C), ${data.gradient};">
+
+                    <div class="w-full h-full p-7 flex flex-col justify-between">
+
+                        <div class="text-white/90">
+                            <i data-lucide="${data.icon}" stroke-width="2.5" size="32"></i>
+                        </div>
+
+                        <div>
+                           <h3 class="heading-font text-white text-xl mb-3">${data.title}</h3>
+                            <p class="text-gray-400 text-[14px] leading-[1.6]">${data.desc}</p>
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+
+        grid.appendChild(w);
+      });
+
+      // BRANDS
+      // BRANDS
+      const brands = [
+        {
+          name: "Adobe",
+          src: "./brands/adobe.png",
+        },
+        {
+          name: "After Effects",
+          src: "./brands/ae.png",
+        },
+        {
+          name: "Canva",
+          src: "./brands/canva.png",
+        },
+        {
+          name: "Figma",
+          src: "./brands/figmablack.png",
+        },
+        {
+          name: "ps",
+          src: "./brands/ps.png",
+        },
+        {
+          name: "hubs",
+          src: "./brands/hubs.png",
+        },
+      ];
+
+      function fillTrack(id, list) {
+        const track = document.getElementById(id);
+
+        [...list, ...list, ...list, ...list].forEach((b) => {
+          const card = document.createElement("div");
+
+          card.className = "brand-card";
+
+          card.innerHTML = `
+                    <img src="${b.src}" alt="${b.name}" loading="lazy">
+                `;
+
+          track.appendChild(card);
+        });
+      }
+
+      fillTrack("marquee-left", brands);
+      fillTrack("marquee-right", [...brands].reverse());
+
+      // POSTS
+      const posts = [
+        {
+          id: 1,
+          type: "featured",
+          category: "Brand Vision",
+          title: "We build brands that move like cinema and live like culture.",
+          desc: "Amoire blends storytelling, motion, branding, ad films, and AI-powered creativity into immersive experiences designed to make people feel before they buy.",
+          author: "Amoire Creative",
+          video:
+            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260507_155500_808e6fdd-761f-4acd-b3be-cb7e6e700def.mp4",
+        },
+
+        {
+          id: 2,
+          category: "Philosophy",
+          title: "Marketing should feel human again.",
+          desc: "Modern audiences connect with emotion, identity, visuals, and experiences — not traditional advertising.",
+          video:
+            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_030111_a9e15665-d379-4a7f-8116-695bbe452ad1.mp4",
+        },
+
+        {
+          id: 3,
+          category: "Creative Direction",
+          title: "Where branding, cinema, culture, and AI converge.",
+          desc: "We create cinematic digital experiences that feel immersive, emotional, futuristic, and culturally alive.",
+          video:
+            "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4",
+        },
+      ];
+
+      const f = posts.find((p) => p.type === "featured");
+
+      document.getElementById("featured-post-container").innerHTML = `
+            <div class="grid lg:grid-cols-2 bg-[#0a0a0a] border border-[#1a1a1a] rounded-[20px] min-h-[520px] overflow-hidden">
+
+                <div class="video-wrapper">
+                    <video autoplay loop muted playsinline src="${f.video}"></video>
+                    <div class="video-overlay"></div>
+                </div>
+
+                <div class="p-16 flex flex-col justify-center">
+
+                    <span class="inline-block bg-[var(--red)] text-white text-[12px] font-semibold px-4 py-1.5 rounded-[20px] w-max mb-6">
+                        MUST READ
+                    </span>
+
+                    <h3 class="text-[48px] font-medium font-['Archivo'] leading-[1.1] tracking-[-1.5px] mb-6">
+                        ${f.title}
+                    </h3>
+
+                    <p class="text-gray-400 text-[17px] leading-relaxed mb-8">
+                        ${f.desc}
+                    </p>
+
+                </div>
+
+            </div>
+        `;
+
+      document.getElementById("blog-grid").innerHTML = posts
+        .filter((p) => !p.type)
+        .map(
+          (p) => `
+
+                <div class="bg-[#0a0a0a] p-4 rounded-[20px] border border-[#1a1a1a]">
+
+                    <div class="video-wrapper aspect-[16/10] rounded-[15px] mb-4">
+                        <video autoplay loop muted playsinline src="${p.video}"></video>
+                        <div class="video-overlay"></div>
+                    </div>
+
+                    <div class="flex justify-between items-start gap-4">
+
+                        <h4 class="heading-font text-[17px]">
+                            ${p.title}
+                        </h4>
+
+                        <span class="text-white text-[11px] font-bold px-3 py-1 rounded-[20px] bg-[var(--red)] uppercase whitespace-nowrap">
+                            ${p.category}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `,
+        )
+        .join("");
+
+      lucide.createIcons();
+
+      const solutionsParent = document.getElementById("solutions-parent");
+      const menuItems = document.querySelectorAll(".menu-item");
+
+      solutionsParent.addEventListener("mouseenter", () => {
+        gsap.fromTo(
+          menuItems,
+          { opacity: 0, x: -20 },
+          { opacity: 1, x: 0, duration: 0.6, stagger: 0.1, ease: "power4.out" },
+        );
+      });
+    </script>
+  </body>
+</html>

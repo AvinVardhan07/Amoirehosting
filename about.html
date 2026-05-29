@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amoire | About</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.460.0/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body { background: #000; color: #fff; font-family: 'Archivo', sans-serif; }
+    /* This makes your logo.png look transparent on black backgrounds */
+    .logo-clean { mix-blend-mode: screen; filter: contrast(1.1) brightness(1.1); }
+    .btn-anim { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .btn-anim:hover { transform: scale(1.05); background: #ff1a1a; color: white; }
+    .typewriter-cursor { border-right: 4px solid #ff1a1a; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+  </style>
+</head>
+
+<body>
+
+  <nav class="fixed w-full py-6 px-10 flex justify-between items-center z-[100] bg-black/50 backdrop-blur-md border-b border-white/5">
+    <img src="logo.png" alt="Amoire Logo" class="h-8 w-auto logo-clean" />
+    <div class="flex gap-8 uppercase text-[10px] tracking-[0.2em] font-bold">
+      <a href="index.html" class="hover:text-[#ff1a1a]">Home</a>
+      <a href="about.html" class="text-[#ff1a1a]">About</a>
+      <a href="contact.html" class="hover:text-[#ff1a1a]">Contact</a>
+    </div>
+  </nav>
+
+  <section class="h-screen flex items-center px-10 md:px-20 pt-20">
+    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-30 z-0">
+      <source src="./about-vi.mp4" type="video/mp4" />
+    </video>
+    <div class="relative z-10 max-w-4xl">
+      <h1 class="text-6xl md:text-8xl font-black uppercase leading-none">
+        <span class="block mb-4">We craft</span>
+        <span id="typewriter" class="text-[#ff1a1a] typewriter-cursor"></span>
+      </h1>
+      <a href="contact.html" class="mt-10 inline-block border border-white/20 px-10 py-5 uppercase text-[11px] tracking-widest btn-anim">Start A Project</a>
+    </div>
+  </section>
+
+  <footer class="bg-black text-white border-t border-white/10 pt-28 pb-12 px-10 md:px-20">
+    <div class="flex flex-col gap-10 border-b border-white/10 pb-20">
+      <h2 class="text-[8vw] font-bold uppercase tracking-tighter">Create Iconic.</h2>
+      <a href="contact.html" class="w-max border border-white/20 px-10 py-5 uppercase tracking-[0.2em] text-[11px] btn-anim">Start A Project</a>
+    </div>
+    <div class="grid md:grid-cols-4 gap-16 py-20 text-zinc-500 text-[14px]">
+      <div class="flex flex-col gap-4">
+        <img src="logo.png" alt="Logo" class="h-8 w-auto logo-clean mb-4">
+      </div>
+      <div class="flex flex-col gap-4"><span>Services</span><a href="#">Brand Identity</a><a href="#">AI Creative</a></div>
+      <div class="flex flex-col gap-4"><span>Company</span><a href="#">About</a><a href="#">Projects</a></div>
+      <div class="flex flex-col gap-4"><span>Connect</span><a href="#">Instagram</a><a href="#">LinkedIn</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const textElement = document.getElementById('typewriter');
+    const phrases = ["future-heritage brands.", "cinematic experiences.", "ai-powered culture."];
+    let phraseIndex = 0, charIndex = 0, isDeleting = false;
+
+    function type() {
+      const current = phrases[phraseIndex];
+      textElement.textContent = isDeleting ? current.substring(0, charIndex--) : current.substring(0, charIndex++);
+      if (!isDeleting && charIndex === current.length) { setTimeout(() => isDeleting = true, 2000); }
+      else if (isDeleting && charIndex === 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; }
+      setTimeout(type, isDeleting ? 50 : 100);
+    }
+    type();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
